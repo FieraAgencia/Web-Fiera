@@ -1,0 +1,48 @@
+.root {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--carbon);
+  overflow: hidden;
+}
+
+/* Respaldo estático: visible hasta que WebGL dibuja (o si no está disponible). */
+.fallback {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 194, 14, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 194, 14, 0.075) 1px, transparent 1px);
+  background-size: 86px 86px;
+  background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 84% 16%, #000 0%, rgba(0, 0, 0, 0.5) 60%, rgba(0, 0, 0, 0.38) 100%);
+  mask-image: radial-gradient(ellipse 90% 80% at 84% 16%, #000 0%, rgba(0, 0, 0, 0.5) 60%, rgba(0, 0, 0, 0.38) 100%);
+  transition: opacity 0.8s ease;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.root[data-state='ready'] .canvas {
+  opacity: 1;
+}
+
+.root[data-state='ready'] .fallback {
+  opacity: 0;
+}
+
+@media (max-width: 640px) {
+  .fallback {
+    background-size: 62px 62px;
+  }
+}

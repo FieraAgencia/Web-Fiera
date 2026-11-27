@@ -1,0 +1,5 @@
+# macOS
+.DS_Store
+
+# Lo propio de la web (node_modules, build, .env, capturas del QA)
+# está en fiera-web/.gitignore.

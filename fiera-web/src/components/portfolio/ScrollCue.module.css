@@ -1,0 +1,137 @@
+/* Píldora de vidrio, fija abajo al centro (mismo material que el header) */
+.cue {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 54px;
+  padding: 6px 6px 6px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(21, 21, 21, 0.55);
+  -webkit-backdrop-filter: blur(16px) saturate(1.8);
+  backdrop-filter: blur(16px) saturate(1.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 18px 44px -14px rgba(0, 0, 0, 0.7);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  /* Oculto: fuera del orden de tabulación gracias a visibility */
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 24px);
+  pointer-events: none;
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.7s var(--ease),
+    visibility 0s linear 0.7s,
+    border-color 0.3s var(--ease);
+}
+
+.cue[data-shown] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.7s var(--ease),
+    visibility 0s,
+    border-color 0.3s var(--ease);
+}
+
+.cue:focus-visible {
+  outline-offset: 4px;
+}
+
+.icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--carbon);
+}
+
+/* Onda que sale del círculo en cada rebote */
+.icon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--yellow);
+  opacity: 0;
+}
+
+.cue[data-shown] .icon svg {
+  animation: cue-bob 1.8s var(--ease-in-out) infinite;
+}
+
+.cue[data-shown] .icon::after {
+  animation: cue-ring 1.8s var(--ease) infinite;
+}
+
+@keyframes cue-bob {
+  0%,
+  55%,
+  100% {
+    transform: translateY(-2px);
+  }
+  30% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes cue-ring {
+  0%,
+  25% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  32% {
+    opacity: 0.55;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@media (hover: hover) {
+  .cue:hover {
+    border-color: rgba(255, 194, 14, 0.7);
+  }
+
+  .cue:hover .icon svg {
+    animation-duration: 0.9s;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .cue {
+    background: rgba(21, 21, 21, 0.97);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cue,
+  .cue[data-shown] {
+    transform: translate(-50%, 0);
+  }
+
+  .cue[data-shown] .icon svg,
+  .cue[data-shown] .icon::after {
+    animation: none;
+  }
+}

@@ -1,0 +1,220 @@
+/* Contacto: fondo claro (manual: fondo claro + texto negro para lectura)
+   con una cinta amarilla que cruza la transición desde el bloque oscuro. */
+
+.contact {
+  position: relative;
+  padding-top: 64px;
+  overflow-x: clip;
+}
+
+.tape {
+  position: absolute;
+  top: 34px;
+  left: -10vw;
+  width: 120vw;
+  height: 48px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--yellow);
+  color: var(--carbon);
+  transform: rotate(-2.2deg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.tapeTrack {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+
+.tapeChunk {
+  display: flex;
+  white-space: nowrap;
+}
+
+.tapeChunk span {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tapeChunk b {
+  margin-inline: 20px;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.panel {
+  position: relative;
+  background: var(--paper);
+  color: var(--carbon);
+  padding-block: clamp(96px, 10vw, 150px) clamp(80px, 9vw, 120px);
+  overflow: hidden;
+}
+
+/* Cuadrícula muy tenue también en el bloque claro, para mantener coherencia */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(21, 21, 21, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 21, 21, 0.045) 1px, transparent 1px);
+  background-size: 86px 86px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 85% 10%, #000, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 85% 10%, #000, transparent 75%);
+}
+
+.layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(48px, 7vw, 110px);
+  align-items: start;
+}
+
+.title {
+  font-size: clamp(44px, 5.6vw, 88px);
+  font-weight: 800;
+  letter-spacing: -0.058em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.mark {
+  --mark: 100%;
+  color: inherit;
+  background: linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 88% / var(--mark) 78%;
+  padding-inline: 0.06em;
+  margin-inline: -0.06em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.mark {
+  transition: --mark 0.9s var(--ease-in-out);
+}
+
+/* Se completa cuando el titular terminó de revelarse (sobrevive a re-splits). */
+:global(.fx) [data-reveal]:not([data-revealed]) .mark {
+  --mark: 0%;
+}
+
+@property --mark {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 100%;
+}
+
+.description {
+  margin-top: 28px;
+  max-width: 40ch;
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.65;
+  color: #4d4d4a;
+}
+
+.ctaRow {
+  margin-top: 32px;
+}
+
+.channels {
+  margin-top: 44px;
+  border-bottom: 1px solid rgba(21, 21, 21, 0.12);
+}
+
+.channels li {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: center;
+  gap: 16px;
+  padding-block: 14px;
+  border-top: 1px solid rgba(21, 21, 21, 0.12);
+}
+
+.channelLabel {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+
+.channelGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+
+.channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  font-size: 16px;
+  font-weight: 500;
+  background-image: linear-gradient(var(--yellow), var(--yellow));
+  background-size: 0% 40%;
+  background-position: 0 85%;
+  background-repeat: no-repeat;
+  transition: background-size 0.45s var(--ease);
+}
+
+.channel:hover {
+  background-size: 100% 40%;
+}
+
+.panel :global(.text-link):focus-visible,
+.panel a:focus-visible,
+.panel button:focus-visible {
+  outline-color: var(--carbon);
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact {
+    padding-top: 48px;
+  }
+
+  .tape {
+    top: 26px;
+    height: 40px;
+    transform: rotate(-3deg);
+  }
+
+  .tapeChunk span {
+    font-size: 11px;
+  }
+
+  .title {
+    font-size: clamp(40px, 11.5vw, 56px);
+  }
+
+  .ctaRow :global(.pill) {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .channels li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

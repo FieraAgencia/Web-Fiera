@@ -1,0 +1,532 @@
+/* Barra de progreso de lectura (boceto: #reading-progress) */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.progressBar {
+  height: 100%;
+  background: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Filtro SVG de refracción: presente en el DOM pero sin ocupar lugar */
+.glassDefs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/*
+  Header flotante tipo cápsula con efecto Liquid Glass (Apple):
+  - vidrio claro con un tinte leve, desenfoque y saturación del fondo;
+  - refracción en el borde (Chromium con mouse, ver liquid-glass.ts);
+  - canto con brillo especular que sigue al cursor;
+  - tono oscuro o claro según lo que pasa por detrás.
+*/
+@property --lx {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 22%;
+}
+
+@property --ly {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+
+.header {
+  --glass-tint: rgba(21, 21, 21, 0.3);
+  --rim-top: rgba(255, 255, 255, 0.55);
+  --rim-bottom: rgba(255, 255, 255, 0.22);
+  --rim-side: rgba(255, 255, 255, 0.08);
+  --sheen: rgba(255, 255, 255, 0.07);
+  --spot: rgba(255, 255, 255, 0);
+  --rim-spot: rgba(255, 255, 255, 0);
+  position: fixed;
+  top: 20px;
+  left: var(--pad);
+  right: var(--pad);
+  max-width: var(--max);
+  margin-inline: auto;
+  z-index: 50;
+  border: 1px solid transparent;
+  border-radius: 40px;
+  background: var(--glass-tint);
+  -webkit-backdrop-filter: blur(16px) saturate(1.8) brightness(0.85);
+  backdrop-filter: blur(16px) saturate(1.8) brightness(0.85);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    inset 0 -8px 18px -12px rgba(255, 255, 255, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 12px 36px rgba(0, 0, 0, 0.32);
+  transition:
+    top 0.45s var(--ease),
+    background-color 0.5s var(--ease),
+    box-shadow 0.5s var(--ease),
+    border-radius 0.45s var(--ease),
+    color 0.5s var(--ease),
+    --lx 0.35s var(--ease),
+    --ly 0.35s var(--ease);
+}
+
+/* Con refracción el vidrio puede ser más transparente: el borde ya separa. */
+.header[data-refract] {
+  backdrop-filter: url(#fiera-glass) blur(10px) saturate(1.9) brightness(0.84);
+}
+
+/* Canto del vidrio: luz arriba, reflejo más suave abajo y el punto de luz del cursor */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  padding: 1px;
+  border-radius: inherit;
+  background:
+    radial-gradient(150px 90px at var(--lx) var(--ly), var(--rim-spot), transparent 70%),
+    linear-gradient(180deg, var(--rim-top), var(--rim-side) 38%, var(--rim-side) 62%, var(--rim-bottom));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+  transition: background 0.5s var(--ease);
+}
+
+/* Brillo interior: reflejo superior y halo suave donde está el cursor */
+.header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(260px 120px at var(--lx) var(--ly), var(--spot), transparent 70%),
+    linear-gradient(180deg, var(--sheen), transparent 55%);
+  pointer-events: none;
+}
+
+.header[data-lit] {
+  --spot: rgba(255, 255, 255, 0.07);
+  --rim-spot: rgba(255, 255, 255, 0.95);
+}
+
+.bar,
+.mobile {
+  position: relative;
+  z-index: 1;
+}
+
+:global(.fx) .header {
+  animation: header-in 0.9s var(--ease) 0.15s both;
+}
+
+:global(.intro) .header {
+  animation-delay: 0.85s;
+}
+
+@keyframes header-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+.header[data-scrolled] {
+  --glass-tint: rgba(21, 21, 21, 0.4);
+  top: 12px;
+}
+
+/* Vidrio claro: sobre el bloque de contacto */
+.header[data-tone='light'] {
+  --glass-tint: rgba(247, 247, 243, 0.5);
+  --rim-top: rgba(255, 255, 255, 0.95);
+  --rim-bottom: rgba(21, 21, 21, 0.14);
+  --rim-side: rgba(21, 21, 21, 0.06);
+  --sheen: rgba(255, 255, 255, 0.35);
+  color: var(--carbon);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.8),
+    inset 0 -8px 18px -12px rgba(21, 21, 21, 0.1),
+    0 12px 36px rgba(21, 21, 21, 0.14);
+}
+
+.header[data-tone='light'][data-lit] {
+  --spot: rgba(255, 255, 255, 0.3);
+  --rim-spot: rgba(255, 255, 255, 1);
+}
+
+.header[data-tone='light'][data-refract] {
+  backdrop-filter: url(#fiera-glass) blur(10px) saturate(1.6) brightness(1.04);
+}
+
+.bar {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 10px 0 26px;
+  transition: height 0.45s var(--ease);
+}
+
+.header[data-scrolled] .bar {
+  height: 62px;
+}
+
+.logo {
+  position: relative;
+  flex: none;
+  display: block;
+  width: 150px;
+  border-radius: 6px;
+}
+
+.logoImg {
+  width: 100%;
+  height: auto;
+  transition: opacity 0.5s var(--ease);
+}
+
+/* Versión oficial amarilla y negra para el vidrio claro */
+.logoLight {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.header[data-tone='light'] .logoImg:not(.logoLight) {
+  opacity: 0;
+}
+
+.header[data-tone='light'] .logoLight {
+  opacity: 1;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline: auto;
+}
+
+.navLink {
+  position: relative;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+  border-radius: 999px;
+  transition:
+    color 0.3s var(--ease),
+    background-color 0.3s var(--ease);
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease);
+}
+
+/* Hover: una gota de vidrio detrás del enlace */
+.navLink:hover {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.navLink[data-active] {
+  color: var(--white);
+}
+
+.header[data-tone='light'] .navLink {
+  color: #4d4d4a;
+}
+
+.header[data-tone='light'] .navLink:hover,
+.header[data-tone='light'] .navLink[data-active] {
+  color: var(--carbon);
+}
+
+.header[data-tone='light'] .navLink:hover {
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(21, 21, 21, 0.06);
+}
+
+.header[data-tone='light'] .navLink::after {
+  background: var(--carbon);
+}
+
+.navLink[data-active]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.cta {
+  min-height: 48px;
+  padding: 10px 10px 10px 20px;
+  gap: 12px;
+}
+
+.toggle {
+  display: none;
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  transition:
+    border-color 0.3s var(--ease),
+    background-color 0.3s var(--ease);
+}
+
+.toggle:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.header[data-tone='light'] .toggle {
+  border-color: rgba(21, 21, 21, 0.2);
+  color: var(--carbon);
+}
+
+.toggleIcon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.45s var(--ease),
+    opacity 0.3s var(--ease);
+}
+
+.toggleIcon[data-icon='close'] {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+
+.header[data-open] .toggleIcon[data-icon='menu'] {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+
+.header[data-open] .toggleIcon[data-icon='close'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Menú móvil desplegable dentro de la cápsula */
+.mobile {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .bar {
+    gap: 16px;
+    padding-left: 22px;
+  }
+
+  .logo {
+    width: 136px;
+  }
+
+  .navLink {
+    padding-inline: 11px;
+  }
+
+  .navLink::after {
+    left: 11px;
+    right: 11px;
+  }
+}
+
+@media (max-width: 820px) {
+  .header {
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    border-radius: 32px;
+  }
+
+  .header[data-scrolled] {
+    top: 10px;
+  }
+
+  .bar,
+  .header[data-scrolled] .bar {
+    height: 62px;
+    padding: 0 8px 0 18px;
+    gap: 10px;
+  }
+
+  .logo {
+    width: 124px;
+    margin-right: auto;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .cta {
+    min-height: 46px;
+    padding: 8px 8px 8px 16px;
+    font-size: 13px;
+    gap: 10px;
+  }
+
+  .toggle {
+    display: block;
+  }
+
+  /* Con el menú abierto el vidrio se vuelve casi opaco para leer bien */
+  .header[data-open] {
+    --glass-tint: rgba(21, 21, 21, 0.94);
+    border-radius: 28px;
+  }
+
+  .mobile {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.55s var(--ease),
+      visibility 0s linear 0.55s;
+  }
+
+  .header[data-open] .mobile {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows 0.55s var(--ease),
+      visibility 0s linear 0s;
+  }
+
+  .mobileInner {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .mobileList {
+    padding: 8px 18px 4px;
+    border-top: 1px solid var(--line);
+  }
+
+  .mobileList li {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.4s var(--ease),
+      transform 0.5s var(--ease);
+  }
+
+  .header[data-open] .mobileList li {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(0.08s + var(--i) * 0.05s);
+  }
+
+  .mobileLink {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    align-items: center;
+    padding: 14px 0;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mobileLink svg {
+    color: var(--yellow);
+    transition: transform 0.35s var(--ease);
+  }
+
+  .mobileLink:hover svg,
+  .mobileLink:focus-visible svg {
+    transform: translate(3px, -3px);
+  }
+
+  .mobileNum {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--text-3);
+  }
+
+  .mobileFoot {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 18px 22px;
+    font-size: 14px;
+    color: var(--text-2);
+  }
+
+  .mobileSocial {
+    display: flex;
+    gap: 18px;
+  }
+
+  .mobileSocial a,
+  .mobileFoot > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+  }
+}
+
+@media (max-width: 380px) {
+  .logo {
+    width: 108px;
+  }
+
+  .cta {
+    padding-left: 14px;
+    font-size: 12px;
+  }
+}
+
+/* Accesibilidad: con "Reducir transparencia" el header vuelve a ser sólido */
+@media (prefers-reduced-transparency: reduce) {
+  .header,
+  .header[data-refract] {
+    --glass-tint: rgba(21, 21, 21, 0.97);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .header[data-tone='light'] {
+    --glass-tint: rgba(247, 247, 243, 0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: none;
+  }
+}

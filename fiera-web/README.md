@@ -62,7 +62,24 @@ Copiá `.env.example` a `.env.local` (o cargalas en el hosting):
 
 ## Despliegue
 
-**Vercel (recomendado):** importar el repositorio, elegir `fiera-web` como *Root Directory*, cargar las variables de entorno y desplegar. No requiere configuración extra.
+**Cloudflare Workers (configurado):** el sitio corre como un Worker con el adaptador [OpenNext](https://opennext.js.org/cloudflare) (`@opennextjs/cloudflare`). El repositorio de GitHub está conectado a Workers Builds; en el panel del Worker, *Settings → Build*:
+
+| Campo | Valor |
+| --- | --- |
+| Root directory | `fiera-web` |
+| Build command | `npx opennextjs-cloudflare build` |
+| Deploy command | `npx opennextjs-cloudflare deploy` |
+| Build variables | `NEXT_PUBLIC_SITE_URL` = la URL pública (la de `workers.dev` hasta tener dominio) |
+
+Las variables del formulario (`RESEND_API_KEY`, etc.) van en *Settings → Variables and Secrets* del Worker, no en las de build.
+
+Archivos: `wrangler.jsonc` (el `name` tiene que coincidir con el nombre del Worker en el panel: `web-fiera`), `open-next.config.ts` (caché leída de los archivos estáticos, sin R2 ni KV), `worker.ts` y `public/_headers`. Las imágenes de `next/image` se optimizan con Cloudflare Images (binding `IMAGES`; el plan gratuito incluye 5.000 transformaciones únicas por mes, de sobra para este sitio). El Worker pesa unos 2,1 MB comprimido (límite del plan gratuito: 3 MB).
+
+> **Limitación conocida:** OpenNext todavía no soporta del todo Cache Components (lo avisa en el build). Todas las páginas se generan en el build y se sirven ya hechas, así que funcionan; lo único que Next generaría en el momento es la página de un slug de portfolio inexistente, y ese render se cuelga en Cloudflare. `worker.ts` responde esas URLs con la página 404 antes de llegar a Next. Si en el futuro se agrega contenido dinámico (que dependa de cada visita), probarlo con `npm run cf:preview` antes de publicar.
+
+Probar el Worker en local, con el runtime de Cloudflare: `npm run cf:preview` (http://localhost:8787). `npm run qa -- http://localhost:8787` pasa las 97 comprobaciones contra el Worker.
+
+**Vercel:** importar el repositorio, elegir `fiera-web` como *Root Directory*, cargar las variables de entorno y desplegar. No requiere configuración extra.
 
 **Otro hosting con Node:** `npm ci && npm run build && npm start` detrás de un proxy (Nginx, etc.). La API del formulario necesita un servidor Node; por eso el sitio no se exporta como HTML estático.
 
@@ -152,7 +169,7 @@ Campos del caso: `pieces` (fotos y videos en `/public/portfolio/<slug>/`, o enla
 
 **Integraciones**
 - **Formulario**: falta elegir proveedor y cargar credenciales (`RESEND_API_KEY` + dominio verificado, o `CONTACT_WEBHOOK_URL`). Ya tiene validación en servidor, campo trampa antispam, tiempo mínimo de completado y un límite básico por IP en memoria (para algo estricto en serverless, usar un KV o el antispam del proveedor).
-- **Dominio** (`NEXT_PUBLIC_SITE_URL`) y hosting.
+- **Dominio** (`NEXT_PUBLIC_SITE_URL`). El hosting es Cloudflare Workers (ver *Despliegue*).
 - No hay analítica, píxeles ni cookies. Si se agregan, sumar aviso de privacidad.
 
 **Contenido**

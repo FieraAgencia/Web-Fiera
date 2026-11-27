@@ -6,6 +6,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["fiera-web/node_modules/next/dist/bin/next", "dev", "fiera-web", "--port", "3000"],
       "port": 3000
+    },
+    {
+      "name": "fiera-cloudflare",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "cd fiera-web && npx opennextjs-cloudflare preview --port 8787"],
+      "port": 8787
     }
   ]
 }

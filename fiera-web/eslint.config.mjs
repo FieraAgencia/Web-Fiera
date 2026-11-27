@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Build del Worker de Cloudflare y estado local de wrangler.
+    ".open-next/**",
+    ".wrangler/**",
   ]),
 ]);
 

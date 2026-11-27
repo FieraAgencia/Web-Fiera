@@ -43,3 +43,8 @@ next-env.d.ts
 
 # QA
 /qa-output
+
+# Cloudflare (build del Worker y estado local de wrangler)
+/.open-next
+/.wrangler
+.dev.vars*

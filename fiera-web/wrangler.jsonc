@@ -1,0 +1,32 @@
+/**
+ * Configuración del Worker de Cloudflare que sirve el sitio.
+ * El build lo genera @opennextjs/cloudflare en .open-next/ (ver README, «Deploy en Cloudflare»).
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Tiene que coincidir con el nombre del Worker en el panel de Cloudflare.
+  "name": "web-fiera",
+  // worker.ts envuelve el Worker que genera OpenNext en .open-next/worker.js.
+  "main": "worker.ts",
+  "compatibility_date": "2026-11-15",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // Archivos estáticos: lo que está en public/ y lo que Next genera en el build.
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  // El Worker se llama a sí mismo para algunas operaciones de caché.
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "web-fiera",
+    },
+  ],
+  // Optimización de imágenes de next/image (Cloudflare Images).
+  "images": {
+    "binding": "IMAGES",
+  },
+  "observability": {
+    "enabled": true,
+  },
+}

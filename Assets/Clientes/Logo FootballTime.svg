@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="440" viewBox="0 0 600 440" fill="none" role="img" aria-label="FT neon logo">
+ <defs>
+  <filter id="neon" x="-35%" y="-45%" width="170%" height="190%" color-interpolation-filters="sRGB">
+   <feGaussianBlur in="SourceAlpha" stdDeviation="14" result="outer"/>
+   <feFlood flood-color="#759BFF" flood-opacity="0.58" result="blue"/>
+   <feComposite in="blue" in2="outer" operator="in" result="blueGlow"/>
+   <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="inner"/>
+   <feFlood flood-color="#D9E5FF" flood-opacity="0.85" result="pale"/>
+   <feComposite in="pale" in2="inner" operator="in" result="softGlow"/>
+   <feMerge><feMergeNode in="blueGlow"/><feMergeNode in="softGlow"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+ </defs>
+ <g transform="translate(94 78)" filter="url(#neon)">
+  <path d="M 216 29 L 141 29 L 140 30 L 129 30 L 128 31 L 123 31 L 122 32 L 119 32 L 118 33 L 115 33 L 114 34 L 108 35 L 92 44 L 84 53 L 79 62 L 79 64 L 76 70 L 75 78 L 74 79 L 74 85 L 73 86 L 73 119 L 72 120 L 24 120 L 24 138 L 25 139 L 25 173 L 95 173 L 96 174 L 96 178 L 94 180 L 86 181 L 85 182 L 80 183 L 78 185 L 77 185 L 73 190 L 72 194 L 71 195 L 71 200 L 70 201 L 70 297 L 145 297 L 145 174 L 146 173 L 177 173 L 178 172 L 211 172 L 211 121 L 210 120 L 146 120 L 145 119 L 145 84 L 146 83 L 216 83 Z M 268 27 L 268 67 L 269 68 L 269 70 L 272 75 L 277 79 L 284 81 L 292 85 L 294 85 L 295 86 L 295 90 L 293 92 L 235 92 L 234 129 L 276 129 L 277 130 L 277 245 L 278 246 L 278 257 L 279 258 L 279 263 L 280 264 L 281 270 L 287 281 L 292 286 L 302 292 L 304 292 L 308 294 L 311 294 L 312 295 L 325 296 L 326 297 L 399 297 L 399 289 L 398 288 L 398 258 L 329 258 L 328 257 L 328 130 L 329 129 L 395 129 L 395 92 L 394 91 L 330 91 L 329 90 L 329 27 Z" fill="#FFFFFF"/>
+ </g>
+</svg>

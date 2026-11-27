@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Fiera &mdash; M&aacute;s cerca de tu marca.</title>
+ <meta name="description" content="Fiera. Una agencia cercana: redes sociales, Meta Ads, dise&ntilde;o, producci&oacute;n audiovisual, IA y fotograf&iacute;a. Boceto interactivo.">
+ <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#151515">
+ <link rel="icon" type="image/svg+xml" href="assets/fiera-isotipo.svg">
+ <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+ <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></symbol><symbol id="i-social" viewBox="0 0 24 24"><path d="M19 10.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3l4 3v-3h5a2 2 0 0 0 2-2"/><path d="M7 9h7M7 12h4m7-11 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="m12 12 9-9m-1 0h-3m4 1v3"/></symbol><symbol id="i-design" viewBox="0 0 24 24"><path d="M4 4h16v16H4Z"/><path d="M4 11c9 0 9 9 16 9M11 4c0 9 9 9 9 16"/><path d="M2 2h4v4H2Zm16 0h4v4h-4ZM2 18h4v4H2Zm16 0h4v4h-4Z" fill="currentColor" stroke="none"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 2v4m-2-2h4M3 18v4m-2-2h4"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M8 6 9.5 3h5L16 6h4a2 2 0 0 1 2 2v11H2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="12.5" r="4"/><path d="M18 9h1"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="17.5" cy="8" r="2.5"/><path d="M2 21v-3a6 6 0 0 1 12 0v3M16 14a4.5 4.5 0 0 1 6 4.3V21"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-7 5 8"/></symbol><symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></symbol><symbol id="i-square" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/><path d="m5 19 14-14M5 12h14M12 5v14"/></symbol><symbol id="i-flower" viewBox="0 0 24 24"><path d="M12 3c4 0 4 5 4 5s5 0 5 4-5 4-5 4 0 5-4 5-4-5-4-5-5 0-5-4 5-4 5-4 0-5 4-5Z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol></defs></svg>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<canvas id="grid-canvas" aria-hidden="true"></canvas><div id="reading-progress" aria-hidden="true"></div>
+<header class="site-header" id="site-header"><div class="header-inner">
+ <a class="wordmark" href="#inicio" aria-label="Fiera, inicio"><img src="assets/fiera-logo.svg" alt="Fiera. Agencia de marketing digital." width="165" height="38"></a>
+ <nav class="desktop-nav" aria-label="Navegaci&oacute;n principal"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#equipo">Equipo</a><a href="#marcas">Marcas</a></nav>
+ <a class="pill header-cta" href="#contacto">Hablemos<svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
+ <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir men&uacute;" aria-expanded="false" aria-controls="mobile-nav"><svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
+ </div><nav class="mobile-nav" id="mobile-nav" aria-label="Navegaci&oacute;n m&oacute;vil" hidden><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#equipo">Equipo</a><a href="#marcas">Marcas</a><a href="#contacto">Hablemos</a></nav></header>
+<main id="contenido">
+ <section class="hero" id="inicio" aria-labelledby="hero-title"><div class="wrap">
+  <div class="hero-layout">
+   <div class="hero-copy">
+    <div class="eyebrow hero-enter"><span class="dot" aria-hidden="true"></span>Agencia de marketing digital</div>
+    <h1 id="hero-title" class="hero-enter"><span>M&aacute;s cerca</span><span>de tu</span><span class="last-line">marca.</span></h1>
+    <p class="hero-description hero-enter">Un equipo chico, bien metido en lo tuyo.<br>Ideas, contenido y campa&ntilde;as que se mueven<br class="desktop-break"> con tu marca. No desde afuera.</p>
+    <div class="hero-actions hero-enter"><a class="pill" href="#servicios">Conoc&eacute; lo que hacemos<svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-down"/></svg></a><a class="text-link" href="#equipo">Conoc&eacute; al equipo <span class="arrow-up">&nearr;</span></a></div>
+   </div>
+   <div class="hero-art" aria-hidden="true">
+    <div class="art-coordinate"><span>ESTRATEGIA + EJECUCI&Oacute;N</span><span>01 / 06</span></div>
+    <div class="orbital"><span class="orbit-trace"></span></div><div class="art-axis"></div><div class="art-axis two"></div>
+    <div class="tape tape-back"><div class="tape-track"><span>IDEAS QUE SE MUEVEN <b>+</b> FIERA <b>+</b> IDEAS QUE SE MUEVEN <b>+</b> FIERA <b>+</b></span><span>IDEAS QUE SE MUEVEN <b>+</b> FIERA <b>+</b> IDEAS QUE SE MUEVEN <b>+</b> FIERA <b>+</b></span></div></div>
+    <div class="brand-object"><div class="object-top"><span>CERCA PARA CRECER</span><i class="tiny-dot"></i></div><img src="assets/fiera-isotipo.svg" alt="" width="93" height="104"><span class="object-label">Somos Fiera.</span><span class="object-bottom"><i></i><i></i><i></i></span></div>
+    <div class="tape tape-front"><div class="tape-track"><span>M&Aacute;S CERCA DE TU MARCA <b>+</b> FIERA <b>+</b> M&Aacute;S CERCA DE TU MARCA <b>+</b> FIERA <b>+</b></span><span>M&Aacute;S CERCA DE TU MARCA <b>+</b> FIERA <b>+</b> M&Aacute;S CERCA DE TU MARCA <b>+</b> FIERA <b>+</b></span></div></div>
+    <div class="art-caption">Menos vueltas.<br><b>M&aacute;s hacer.</b></div>
+   </div>
+  </div>
+  <div class="hero-bottom"><a class="scroll-cue" href="#servicios"><svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-down"/></svg>Segu&iacute; bajando. Reci&eacute;n empezamos.</a><div class="right-meta"><span>Estrategia &middot; Contenido &middot; Acci&oacute;n</span><span>Contacto directo, siempre.</span><span class="small-cross" aria-hidden="true">+</span></div></div>
+ </div></section>
+ <section class="section services" id="servicios" aria-labelledby="services-title"><div class="wrap">
+  <div class="section-top reveal"><div class="eyebrow"><span class="dot" aria-hidden="true"></span>01 / Lo que hacemos</div><span class="section-number">SEIS FORMAS DE ESTAR CERCA</span></div>
+  <div class="section-heading reveal"><h2 id="services-title">Ideas claras.<br><span class="muted">Manos a la obra.</span></h2><p class="section-intro">De pensar qu&eacute; decir a hacerlo realidad. Combinamos estrategia, gesti&oacute;n y producci&oacute;n seg&uacute;n lo que tu marca necesita.</p></div>
+  <div class="service-grid"><article class="service-card reveal" style="--delay:0ms">
+  <div class="service-top"><svg class="i service-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-social"/></svg><span class="service-num">01 /</span></div>
+  <h3>Gesti&oacute;n de redes sociales</h3><p>Una presencia que se siente. Contenido, comunidad y una estrategia que habla como tu marca.</p>
+  <details class="service-details"><summary><span>Qu&eacute; incluye</span><span class="plus" aria-hidden="true">+</span></summary>
+  <div class="service-expanded"><p>Estrategia editorial, calendario de contenidos, publicaci&oacute;n y gesti&oacute;n de comunidad.</p><a href="#contacto" data-service="Redes sociales">Hablemos de esto &nearr;</a></div></details>
+ </article><article class="service-card reveal" style="--delay:80ms">
+  <div class="service-top"><svg class="i service-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-target"/></svg><span class="service-num">02 /</span></div>
+  <h3>Campa&ntilde;as de Meta Ads</h3><p>Creatividad y criterio para llegar a las personas que importan. Medimos, aprendemos y ajustamos.</p>
+  <details class="service-details"><summary><span>Qu&eacute; incluye</span><span class="plus" aria-hidden="true">+</span></summary>
+  <div class="service-expanded"><p>Planificaci&oacute;n de campa&ntilde;as, configuraci&oacute;n, seguimiento y optimizaci&oacute;n de anuncios.</p><a href="#contacto" data-service="Meta Ads">Hablemos de esto &nearr;</a></div></details>
+ </article><article class="service-card reveal" style="--delay:160ms">
+  <div class="service-top"><svg class="i service-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-design"/></svg><span class="service-num">03 /</span></div>
+  <h3>Dise&ntilde;o gr&aacute;fico</h3><p>Piezas que se reconocen, se entienden y se sienten parte de una misma marca.</p>
+  <details class="service-details"><summary><span>Qu&eacute; incluye</span><span class="plus" aria-hidden="true">+</span></summary>
+  <div class="service-expanded"><p>Dise&ntilde;o para redes, campa&ntilde;as, presentaciones y materiales de comunicaci&oacute;n.</p><a href="#contacto" data-service="Dise&ntilde;o gr&aacute;fico">Hablemos de esto &nearr;</a></div></details>
+ </article><article class="service-card reveal" style="--delay:0ms">
+  <div class="service-top"><svg class="i service-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-video"/></svg><span class="service-num">04 /</span></div>
+  <h3>Producci&oacute;n audiovisual</h3><p>De esa primera idea al &uacute;ltimo corte. Videos hechos para contar algo, no para rellenar el feed.</p>
+  <details class="service-details"><summary><span>Qu&eacute; incluye</span><span class="plus" aria-hidden="true">+</span></summary>
+  <div class="service-expanded"><p>Idea, guion, rodaje, direcci&oacute;n y edici&oacute;n de videos para tu marca.</p><a href="#contacto" data-service="Producci&oacute;n audiovisual">Hablemos de esto &nearr;</a></div></details>
+ </article><article class="service-card reveal" style="--delay:80ms">
+  <div class="service-top"><svg class="i service-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-sparkles"/></svg><span class="service-num">05 /</span></div>
+  <h3>Producci&oacute;n con IA</h3><p>Nuevas herramientas. La misma intenci&oacute;n: crear contenido que tenga sentido para tu marca.</p>
+  <details class="service-details"><summary><span>Qu&eacute; incluye</span><span class="plus" aria-hidden="true">+</span></summary>
+  <div class="service-expanded"><p>Videos y recursos visuales generados con inteligencia artificial, integrados a la producci&oacute;n creativa.</p><a href="#contacto" data-service="Producci&oacute;n con IA">Hablemos de esto &nearr;</a></div></details>
+ </article><article class="service-card reveal" style="--delay:160ms">
+  <div class="service-top"><svg class="i service-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-camera"/></svg><span class="service-num">06 /</span></div>
+  <h3>Fotograf&iacute;a</h3><p>Tu producto, tu equipo, tu historia. Im&aacute;genes cuidadas, con una mirada propia.</p>
+  <details class="service-details"><summary><span>Qu&eacute; incluye</span><span class="plus" aria-hidden="true">+</span></summary>
+  <div class="service-expanded"><p>Sesiones de producto, equipo y contenido de marca. Planificaci&oacute;n, producci&oacute;n y edici&oacute;n.</p><a href="#contacto" data-service="Fotograf&iacute;a">Hablemos de esto &nearr;</a></div></details>
+ </article></div>
+  <div class="service-bottom reveal"><span>No necesit&aacute;s todo. Necesit&aacute;s lo que te sirve.</span><a href="#contacto">Lo pensamos juntos<svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a></div>
+ </div></section>
+ <div class="kinetic-band" aria-hidden="true"><div class="kinetic-track"><span>CERCA PARA CREAR <b>+</b> CERCA PARA CRECER <b>+</b></span><span>CERCA PARA CREAR <b>+</b> CERCA PARA CRECER <b>+</b></span></div></div>
+ <section class="section team" id="equipo" aria-labelledby="team-title"><div class="wrap">
+  <div class="section-top reveal"><div class="eyebrow"><span class="dot" aria-hidden="true"></span>02 / Del otro lado, nosotros</div><span class="section-number">PERSONAS, NO DEPARTAMENTOS</span></div>
+  <div class="team-overview">
+   <div class="team-photo reveal"><div class="photo-art"><div class="photo-grid"></div><span class="photo-corner tl"></span><span class="photo-corner tr"></span><span class="photo-corner bl"></span><span class="photo-corner br"></span><div class="photo-placeholder"><svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-users"/></svg><strong>Ac&aacute; va nuestra foto.</strong><small>Los dos. Sin tanta vuelta.</small></div></div>
+   <input type="file" id="photo-equipo" class="sr-only" accept="image/png,image/jpeg,image/webp" aria-label="Elegir foto equipo"><img class="photo-preview" data-photo-preview="equipo" alt="Vista previa de foto elegida localmente" hidden><div class="photo-caption"><span>FOTO DEL EQUIPO / PROVISIONAL</span><button class="photo-upload" type="button" data-upload="equipo">Prob&aacute; con una foto &nearr;</button></div></div>
+   <div class="team-story reveal"><h2 id="team-title">Dos personas.<br>Un mismo<br><span class="accent">equipo.</span></h2><p class="statement">La estrategia y la ejecuci&oacute;n<br>se sientan en la misma mesa.</p><p>Somos dos amigos que estudiamos Comunicaci&oacute;n. Armamos Fiera para juntar lo que mejor hace cada uno y trabajar cerca de las marcas, de verdad.</p><p>Sin capas innecesarias entre una buena idea y hacerla pasar. Habl&aacute;s con quienes piensan y hacen el trabajo.</p><div class="team-values"><span class="tag">Contacto directo</span><span class="tag">Criterio</span><span class="tag">Ejecuci&oacute;n</span></div></div>
+  </div>
+  <div class="team-cards"><article class="person reveal">
+ <div class="portrait"><span class="initial" aria-hidden="true">J</span><span class="portrait-note">TU FOTO AC&Aacute;</span>
+ <button class="photo-upload" type="button" data-upload="joaco" aria-label="Probar foto de Joaco">+</button><input type="file" id="photo-joaco" class="sr-only" accept="image/png,image/jpeg,image/webp" aria-label="Elegir foto joaco"><img class="photo-preview" data-photo-preview="joaco" alt="Vista previa de foto elegida localmente" hidden></div>
+ <div class="person-content"><div class="person-role">CEO / PRODUCCI&Oacute;N CREATIVA</div><h3>Joaco</h3><p>Convierte ideas en videos, fotos y dise&ntilde;o. Cuida cada detalle visual, desde la primera idea hasta la entrega.</p><div class="person-tags">Video &middot; Foto &middot; Dise&ntilde;o</div></div></article><article class="person reveal">
+ <div class="portrait"><span class="initial" aria-hidden="true">F</span><span class="portrait-note">TU FOTO AC&Aacute;</span>
+ <button class="photo-upload" type="button" data-upload="fede" aria-label="Probar foto de Fede">+</button><input type="file" id="photo-fede" class="sr-only" accept="image/png,image/jpeg,image/webp" aria-label="Elegir foto fede"><img class="photo-preview" data-photo-preview="fede" alt="Vista previa de foto elegida localmente" hidden></div>
+ <div class="person-content"><div class="person-role">CEO / GESTI&Oacute;N DE CUENTAS</div><h3>Fede</h3><p>Planifica, ordena y acompa&ntilde;a las cuentas. Conecta prioridades, calendarios y entregas para que todo avance.</p><div class="person-tags">Estrategia &middot; Cuentas &middot; Gesti&oacute;n</div></div></article></div>
+  <p class="team-note">Fotos provisionales. Pod&eacute;s probar las tuyas: se muestran solo en esta pesta&ntilde;a, no se env&iacute;an y se borran de la vista al recargar.</p>
+ </div></section>
+ <section class="section brands" id="marcas" aria-labelledby="brands-title"><div class="wrap">
+  <div class="section-top reveal"><div class="eyebrow"><span class="dot" aria-hidden="true"></span>03 / Marcas que acompa&ntilde;amos</div><span class="section-number">UN ESPACIO PARA CADA HISTORIA</span></div>
+  <div class="section-heading reveal"><h2 id="brands-title">Buenas marcas.<br><span class="muted">Mejores v&iacute;nculos.</span></h2><div class="section-intro"><span class="demo-label">Espacios de ejemplo</span><p>Ac&aacute; van las marcas con las que trabajamos. Toc&aacute; una tarjeta para probar c&oacute;mo abrir&iacute;a su portfolio.</p></div></div>
+  <div class="brand-grid"><button class="client-link reveal" type="button" data-project="1" aria-haspopup="dialog" aria-label="Abrir portfolio de ejemplo de Marca 01" style="--delay:0ms">
+ <span class="client-name">Marca 01<svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></span>
+ <span class="client-frame"><span class="client-white"><svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-circle"/></svg><span>LOGO 01</span></span></span>
+ <span class="client-hint"><span>Portfolio de ejemplo</span><span>&nearr;</span></span></button><button class="client-link reveal" type="button" data-project="2" aria-haspopup="dialog" aria-label="Abrir portfolio de ejemplo de Marca 02" style="--delay:80ms">
+ <span class="client-name">Marca 02<svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></span>
+ <span class="client-frame"><span class="client-white"><svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-square"/></svg><span>LOGO 02</span></span></span>
+ <span class="client-hint"><span>Portfolio de ejemplo</span><span>&nearr;</span></span></button><button class="client-link reveal" type="button" data-project="3" aria-haspopup="dialog" aria-label="Abrir portfolio de ejemplo de Marca 03" style="--delay:160ms">
+ <span class="client-name">Marca 03<svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></span>
+ <span class="client-frame"><span class="client-white"><svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flower"/></svg><span>LOGO 03</span></span></span>
+ <span class="client-hint"><span>Portfolio de ejemplo</span><span>&nearr;</span></span></button><button class="client-link reveal" type="button" data-project="4" aria-haspopup="dialog" aria-label="Abrir portfolio de ejemplo de Marca 04" style="--delay:240ms">
+ <span class="client-name">Marca 04<svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></span>
+ <span class="client-frame"><span class="client-white"><svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-sparkles"/></svg><span>LOGO 04</span></span></span>
+ <span class="client-hint"><span>Portfolio de ejemplo</span><span>&nearr;</span></span></button></div>
+ </div></section>
+ <section class="contact" id="contacto" aria-labelledby="contact-title"><div class="wrap">
+  <div class="eyebrow"><span class="dot" aria-hidden="true"></span>04 / El pr&oacute;ximo paso</div>
+  <div class="contact-layout"><div class="contact-copy reveal"><h2 id="contact-title">Arranquemos<br>por una <em>charla.</em></h2><p class="contact-description">Contanos en qu&eacute; anda tu marca.<br>Lo que sigue, lo pensamos juntos.</p><svg class="i contact-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg><p class="contact-note">Este es un boceto navegable. El formulario prepara una consulta de prueba; todav&iacute;a no env&iacute;a mensajes ni guarda datos.</p></div>
+  <form class="contact-form reveal" id="contact-form">
+   <div class="field"><label for="contact-name">Tu nombre *</label><input id="contact-name" name="nombre" type="text" placeholder="&iquest;C&oacute;mo te llam&aacute;s?" autocomplete="given-name" required maxlength="80"></div>
+   <div class="field"><label for="contact-brand">Tu marca</label><input id="contact-brand" name="marca" type="text" placeholder="El nombre de tu proyecto" autocomplete="organization" maxlength="120"></div>
+   <div class="field"><label for="contact-email">Tu email *</label><input id="contact-email" name="email" type="email" placeholder="nombre@tumarca.com" autocomplete="email" required maxlength="160"></div>
+   <div class="field"><label for="contact-service">&iquest;Qu&eacute; ten&eacute;s en mente?</label><select name="servicio" id="contact-service"><option value="Lo conversamos">Lo conversamos</option><option value="Redes sociales">Redes sociales</option><option>Meta Ads</option><option>Dise&ntilde;o gr&aacute;fico</option><option>Producci&oacute;n audiovisual</option><option>Producci&oacute;n con IA</option><option>Fotograf&iacute;a</option></select></div>
+   <div class="field full"><label for="contact-message">Contanos un poco *</label><textarea name="mensaje" id="contact-message" placeholder="Una idea, un desaf&iacute;o o ese proyecto que quer&eacute;s arrancar..." required maxlength="3000" rows="2"></textarea></div>
+   <div class="form-bottom"><button class="pill" type="submit">Preparar consulta<svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></button><small>Modo boceto.<br>No se env&iacute;a ning&uacute;n dato.</small></div>
+  </form></div>
+ </div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="footer-main"><a href="#inicio" class="footer-logo" aria-label="Fiera, volver al inicio"><img src="assets/fiera-logo.svg" alt="Fiera" width="170" height="39"></a><p class="footer-slogan">M&aacute;s cerca de tu marca.</p><a class="footer-top-link" href="#inicio">Volver arriba<svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up"/></svg></a></div><div class="footer-bottom"><span>&copy; 2026 Fiera. &nbsp; / &nbsp; Boceto web v1 &middot; Fotos, marcas y portfolios provisionales. No es un sitio publicado.</span><button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false"><span class="motion-status">Pausar movimiento</span><svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause"/></svg></button></div></div></footer>
+<div class="top-motion"><button type="button" data-motion-toggle aria-pressed="false" aria-label="Pausar animaciones"><svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause"/></svg><span class="motion-short">Movimiento</span></button><span class="progress-label" aria-hidden="true">00%</span></div>
+<dialog class="dialog" id="portfolio-dialog" aria-labelledby="portfolio-title" aria-describedby="portfolio-description"><div class="dialog-header"><span class="eyebrow">Fiera / Portfolio de muestra</span><button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar portfolio"><svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div><div class="dialog-body"><h2 id="portfolio-title">Marca 01</h2><p id="portfolio-description">Este es un espacio de ejemplo, no un cliente ni un trabajo real. Ac&aacute; se mostrar&aacute; el proyecto, qu&eacute; hicimos y sus piezas.</p><div class="portfolio-preview"><span class="tag">VISTA PREVIA / SIN CONTENIDO REAL</span><strong>Tu proyecto,<br>en primer plano.</strong></div><div class="portfolio-grid"><div>PIEZA 01</div><div>PIEZA 02</div><div>PIEZA 03</div></div><p class="dialog-bottom-note">La versi&oacute;n final podr&aacute; abrir una p&aacute;gina propia para cada marca.</p></div></dialog>
+<dialog class="dialog" id="brief-dialog" aria-labelledby="brief-title" aria-describedby="brief-description"><div class="dialog-header"><span class="eyebrow">Fiera / Vista previa de consulta</span><button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar consulta"><svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div><div class="dialog-body"><h2 id="brief-title">Consulta preparada.<br><span class="accent">Todav&iacute;a no enviada.</span></h2><p id="brief-description">As&iacute; quedar&iacute;a tu mensaje. Pod&eacute;s copiarlo para probar el recorrido. Este boceto no est&aacute; conectado a ning&uacute;n email o WhatsApp.</p><label class="sr-only" for="brief-output">Vista previa de la consulta</label><textarea id="brief-output" class="brief-output" readonly></textarea><div class="brief-actions"><button id="copy-brief" class="pill" type="button">Copiar consulta<svg class="i " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></button><span class="copy-status" id="copy-status" role="status"></span></div></div></dialog>
+<div class="toast" role="status" id="toast"></div>
+<noscript><div style="padding:20px;background:#ffc20e;color:#151515;text-align:center">Activ&aacute; JavaScript para ver las animaciones, probar fotos y abrir los portfolios de muestra. La navegaci&oacute;n y los servicios siguen disponibles.</div></noscript>
+<script src="app.js"></script>
+</body></html>
